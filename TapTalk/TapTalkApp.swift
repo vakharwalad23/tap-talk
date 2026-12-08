@@ -20,7 +20,7 @@ struct TapTalkApp: App {
         } label: {
             MenuBarLabel(isRecording: recordingState.isRecording)
         }
-        .menuBarExtraStyle(.window)
+        .menuBarExtraStyle(.menu)
 
         WindowGroup(id: "main") {
             ContentView()
