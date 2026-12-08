@@ -39,6 +39,10 @@ final class AppRecordingState: ObservableObject {
 
 // Stops the llama-server subprocess and the microphone on quit so neither outlives TapTalk.
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        MenuBarMenuPlacement.shared.start()
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
         LlamaServerManager.shared.stop()
         AppController.shared.shutdownAudio()
